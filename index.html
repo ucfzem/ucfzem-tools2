@@ -1,1235 +1,937 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ucfzem — Links & Tools</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ucfzem — Links & Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --surface: #1a1814;
+      --surface-lighter: #3d3427;
+      --bg-body: #1a1814;
+      --brand-gold: #d4a843;
+      --brand-dark-gold: #b8860b;
+      --brand-yellow: #e8c547;
+      --brand-amber: #c9952e;
+      --brand-bronze: #a0722d;
+      --text-primary: #f5f0e1;
+      --text-secondary: #c4b998;
+      --text-muted: #a09070;
+      --text-dim: #7a6b50;
+      --text-dimmer: #5c4d35;
+      --border-subtle: rgba(212, 168, 67, 0.1);
+      --border-medium: rgba(212, 168, 67, 0.18);
+      --border-strong: rgba(212, 168, 67, 0.35);
+      --card-bg: rgba(212, 168, 67, 0.04);
+      --card-bg-hover: rgba(212, 168, 67, 0.1);
+      --input-bg: rgba(212, 168, 67, 0.06);
+      --overlay-start: rgba(26, 24, 20, 0.6);
+      --overlay-mid: rgba(26, 24, 20, 0.85);
+      --overlay-end: #1a1814;
+      --orb-1: rgba(212, 168, 67, 0.12);
+      --orb-2: rgba(184, 134, 11, 0.1);
+      --orb-3: rgba(232, 197, 71, 0.06);
+      --badge-bg: rgba(212, 168, 67, 0.2);
+      --badge-text: #d4a843;
+      --badge-border: rgba(212, 168, 67, 0.35);
+      --glow-gradient: linear-gradient(to right, rgba(212, 168, 67, 0.06), rgba(184, 134, 11, 0.06));
+      --filter-active-bg: linear-gradient(to right, rgba(212, 168, 67, 0.25), rgba(184, 134, 11, 0.25));
+      --filter-active-border: rgba(212, 168, 67, 0.45);
+      --filter-indicator-bg: linear-gradient(to right, rgba(212, 168, 67, 0.12), rgba(184, 134, 11, 0.12));
+      --filter-indicator-border: rgba(212, 168, 67, 0.35);
+      --scrollbar-thumb: #3d3427;
+      --scrollbar-thumb-hover: #d4a843;
+      --avatar-border: rgba(212, 168, 67, 0.65);
+      --avatar-shadow: rgba(212, 168, 67, 0.25);
+      --heart-color: #e8c547;
+      --footer-link: #d4a843;
+      --footer-link-hover: #e8c547;
+      --social-hover-website: #d4a843;
+      --social-hover-github: #c4b998;
+      --social-hover-twitter: #e8c547;
+      --social-hover-linkedin: #b8860b;
+      --social-hover-email: #c9952e;
+      --link-title-hover: #d4a843;
+      --link-arrow-hover: #d4a843;
+      --search-focus-border: rgba(212, 168, 67, 0.55);
+      --search-focus-shadow: rgba(212, 168, 67, 0.3);
+      --stat-bg: rgba(212, 168, 67, 0.04);
+      --stat-border: rgba(212, 168, 67, 0.08);
+      --featured-ring: 0 0 0 1px rgba(212, 168, 67, 0.35), 0 0 20px rgba(212, 168, 67, 0.2);
+      --footer-border: rgba(212, 168, 67, 0.08);
+      --avatar-ring-1: rgba(212, 168, 67, 0.5);
+      --avatar-ring-2: rgba(184, 134, 11, 0.4);
+      --avatar-ring-3: rgba(232, 197, 71, 0.3);
+      --avatar-ring-4: rgba(160, 114, 45, 0.2);
+    }
+    [data-theme="light"] {
+      --surface: #f5f0e1;
+      --surface-lighter: #e8ddc8;
+      --bg-body: #efe8d5;
+      --brand-gold: #b8860b;
+      --brand-dark-gold: #9a7209;
+      --brand-yellow: #c9952e;
+      --brand-amber: #a0722d;
+      --brand-bronze: #8a5f1f;
+      --text-primary: #3d2b1f;
+      --text-secondary: #5c3d2e;
+      --text-muted: #6b5a48;
+      --text-dim: #7a6b50;
+      --text-dimmer: #8a7560;
+      --border-subtle: rgba(92, 61, 46, 0.12);
+      --border-medium: rgba(92, 61, 46, 0.2);
+      --border-strong: rgba(92, 61, 46, 0.4);
+      --card-bg: rgba(184, 134, 11, 0.06);
+      --card-bg-hover: rgba(184, 134, 11, 0.14);
+      --input-bg: rgba(184, 134, 11, 0.08);
+      --overlay-start: rgba(245, 240, 225, 0.5);
+      --overlay-mid: rgba(245, 240, 225, 0.8);
+      --overlay-end: #f5f0e1;
+      --orb-1: rgba(184, 134, 11, 0.08);
+      --orb-2: rgba(160, 114, 45, 0.06);
+      --orb-3: rgba(201, 149, 46, 0.04);
+      --badge-bg: rgba(184, 134, 11, 0.18);
+      --badge-text: #8a5f1f;
+      --badge-border: rgba(184, 134, 11, 0.35);
+      --glow-gradient: linear-gradient(to right, rgba(184, 134, 11, 0.06), rgba(160, 114, 45, 0.06));
+      --filter-active-bg: linear-gradient(to right, rgba(184, 134, 11, 0.2), rgba(160, 114, 45, 0.2));
+      --filter-active-border: rgba(184, 134, 11, 0.45);
+      --filter-indicator-bg: linear-gradient(to right, rgba(184, 134, 11, 0.1), rgba(160, 114, 45, 0.1));
+      --filter-indicator-border: rgba(184, 134, 11, 0.35);
+      --scrollbar-thumb: #d4c9a8;
+      --scrollbar-thumb-hover: #b8860b;
+      --avatar-border: rgba(184, 134, 11, 0.7);
+      --avatar-shadow: rgba(184, 134, 11, 0.3);
+      --heart-color: #b8860b;
+      --footer-link: #8a5f1f;
+      --footer-link-hover: #5c3d2e;
+      --social-hover-website: #b8860b;
+      --social-hover-github: #5c3d2e;
+      --social-hover-twitter: #c9952e;
+      --social-hover-linkedin: #9a7209;
+      --social-hover-email: #a0722d;
+      --link-title-hover: #b8860b;
+      --link-arrow-hover: #b8860b;
+      --search-focus-border: rgba(184, 134, 11, 0.55);
+      --search-focus-shadow: rgba(184, 134, 11, 0.25);
+      --stat-bg: rgba(184, 134, 11, 0.06);
+      --stat-border: rgba(184, 134, 11, 0.1);
+      --featured-ring: 0 0 0 1px rgba(184, 134, 11, 0.4), 0 0 20px rgba(184, 134, 11, 0.18);
+      --footer-border: rgba(92, 61, 46, 0.12);
+      --avatar-ring-1: rgba(184, 134, 11, 0.55);
+      --avatar-ring-2: rgba(160, 114, 45, 0.45);
+      --avatar-ring-3: rgba(201, 149, 46, 0.35);
+      --avatar-ring-4: rgba(138, 95, 31, 0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--surface); transition: background 0.4s ease; }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; transition: background 0.4s ease; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
 
 
-        :root {
-            /* Dark Mode (default) — deep brown, dark gold, gold, yellow */
-            --surface: #1a1814;
-            --surface-lighter: #3d3427;
-            --bg-body: #1a1814;
-            --brand-gold: #d4a843;
-            --brand-dark-gold: #b8860b;
-            --brand-yellow: #e8c547;
-            --brand-amber: #c9952e;
-            --brand-bronze: #a0722d;
-            --text-primary: #f5f0e1;
-            --text-secondary: #c4b998;
-            --text-muted: #a09070;
-            --text-dim: #7a6b50;
-            --text-dimmer: #5c4d35;
-            --border-subtle: rgba(212, 168, 67, 0.1);
-            --border-medium: rgba(212, 168, 67, 0.18);
-            --border-strong: rgba(212, 168, 67, 0.35);
-            --card-bg: rgba(212, 168, 67, 0.04);
-            --card-bg-hover: rgba(212, 168, 67, 0.1);
-            --input-bg: rgba(212, 168, 67, 0.06);
-            --overlay-start: rgba(26, 24, 20, 0.6);
-            --overlay-mid: rgba(26, 24, 20, 0.85);
-            --overlay-end: #1a1814;
-            --orb-1: rgba(212, 168, 67, 0.12);
-            --orb-2: rgba(184, 134, 11, 0.1);
-            --orb-3: rgba(232, 197, 71, 0.06);
-            --badge-bg: rgba(212, 168, 67, 0.2);
-            --badge-text: #d4a843;
-            --badge-border: rgba(212, 168, 67, 0.35);
-            --glow-gradient: linear-gradient(to right, rgba(212, 168, 67, 0.06), rgba(184, 134, 11, 0.06));
-            --filter-active-bg: linear-gradient(to right, rgba(212, 168, 67, 0.25), rgba(184, 134, 11, 0.25));
-            --filter-active-border: rgba(212, 168, 67, 0.45);
-            --filter-indicator-bg: linear-gradient(to right, rgba(212, 168, 67, 0.12), rgba(184, 134, 11, 0.12));
-            --filter-indicator-border: rgba(212, 168, 67, 0.35);
-            --scrollbar-thumb: #3d3427;
-            --scrollbar-thumb-hover: #d4a843;
-            --avatar-border: rgba(212, 168, 67, 0.65);
-            --avatar-shadow: rgba(212, 168, 67, 0.25);
-            --heart-color: #e8c547;
-            --footer-link: #d4a843;
-            --footer-link-hover: #e8c547;
-            --social-hover-website: #d4a843;
-            --social-hover-github: #c4b998;
-            --social-hover-twitter: #e8c547;
-            --social-hover-linkedin: #b8860b;
-            --social-hover-email: #c9952e;
-            --link-title-hover: #d4a843;
-            --link-arrow-hover: #d4a843;
-            --search-focus-border: rgba(212, 168, 67, 0.55);
-            --search-focus-shadow: rgba(212, 168, 67, 0.3);
-            --stat-bg: rgba(212, 168, 67, 0.04);
-            --stat-border: rgba(212, 168, 67, 0.08);
-            --featured-ring: 0 0 0 1px rgba(212, 168, 67, 0.35), 0 0 20px rgba(212, 168, 67, 0.2);
-            --footer-border: rgba(212, 168, 67, 0.08);
-            --avatar-ring-1: rgba(212, 168, 67, 0.5);
-            --avatar-ring-2: rgba(184, 134, 11, 0.4);
-            --avatar-ring-3: rgba(232, 197, 71, 0.3);
-            --avatar-ring-4: rgba(160, 114, 45, 0.2);
-        }
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0;
+    }
+    .bg-layer img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.4;
+    }
+    .bg-layer .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, var(--overlay-start), var(--overlay-mid), var(--overlay-end));
+      transition: background 0.4s ease;
+    }
+    .orb-1 {
+      position: fixed; top: 80px; left: 40px;
+      width: 288px; height: 288px;
+      background: var(--orb-1); border-radius: 50%;
+      filter: blur(64px); pointer-events: none; z-index: 0;
+      transition: background 0.4s ease;
+    }
+    .orb-2 {
+      position: fixed; bottom: 160px; right: 40px;
+      width: 384px; height: 384px;
+      background: var(--orb-2); border-radius: 50%;
+      filter: blur(64px); pointer-events: none; z-index: 0;
+      transition: background 0.4s ease;
+    }
+    .orb-3 {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 600px;
+      background: var(--orb-3); border-radius: 50%;
+      filter: blur(64px); pointer-events: none; z-index: 0;
+      transition: background 0.4s ease;
+    }
+    .content {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+    .inner {
+      width: 100%; max-width: 32rem;
+      display: flex; flex-direction: column; align-items: center;
+      animation: fadeUp .6s ease forwards;
+      position: relative;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
 
-        [data-theme="light"] {
-            --surface: #f5f0e1;
-            --surface-lighter: #e8ddc8;
-            --bg-body: #efe8d5;
-            --brand-gold: #b8860b;
-            --brand-dark-gold: #9a7209;
-            --brand-yellow: #c9952e;
-            --brand-amber: #a0722d;
-            --brand-bronze: #8a5f1f;
-            --text-primary: #3d2b1f;
-            --text-secondary: #5c3d2e;
-            --text-muted: #6b5a48;
-            --text-dim: #7a6b50;
-            --text-dimmer: #8a7560;
-            --border-subtle: rgba(92, 61, 46, 0.12);
-            --border-medium: rgba(92, 61, 46, 0.2);
-            --border-strong: rgba(92, 61, 46, 0.4);
-            --card-bg: rgba(184, 134, 11, 0.06);
-            --card-bg-hover: rgba(184, 134, 11, 0.14);
-            --input-bg: rgba(184, 134, 11, 0.08);
-            --overlay-start: rgba(245, 240, 225, 0.5);
-            --overlay-mid: rgba(245, 240, 225, 0.8);
-            --overlay-end: #f5f0e1;
-            --orb-1: rgba(184, 134, 11, 0.08);
-            --orb-2: rgba(160, 114, 45, 0.06);
-            --orb-3: rgba(201, 149, 46, 0.04);
-            --badge-bg: rgba(184, 134, 11, 0.18);
-            --badge-text: #8a5f1f;
-            --badge-border: rgba(184, 134, 11, 0.35);
-            --glow-gradient: linear-gradient(to right, rgba(184, 134, 11, 0.06), rgba(160, 114, 45, 0.06));
-            --filter-active-bg: linear-gradient(to right, rgba(184, 134, 11, 0.2), rgba(160, 114, 45, 0.2));
-            --filter-active-border: rgba(184, 134, 11, 0.45);
-            --filter-indicator-bg: linear-gradient(to right, rgba(184, 134, 11, 0.1), rgba(160, 114, 45, 0.1));
-            --filter-indicator-border: rgba(184, 134, 11, 0.35);
-            --scrollbar-thumb: #d4c9a8;
-            --scrollbar-thumb-hover: #b8860b;
-            --avatar-border: rgba(184, 134, 11, 0.7);
-            --avatar-shadow: rgba(184, 134, 11, 0.3);
-            --heart-color: #b8860b;
-            --footer-link: #8a5f1f;
-            --footer-link-hover: #5c3d2e;
-            --social-hover-website: #b8860b;
-            --social-hover-github: #5c3d2e;
-            --social-hover-twitter: #c9952e;
-            --social-hover-linkedin: #9a7209;
-            --social-hover-email: #a0722d;
-            --link-title-hover: #b8860b;
-            --link-arrow-hover: #b8860b;
-            --search-focus-border: rgba(184, 134, 11, 0.55);
-            --search-focus-shadow: rgba(184, 134, 11, 0.25);
-            --stat-bg: rgba(184, 134, 11, 0.06);
-            --stat-border: rgba(184, 134, 11, 0.1);
-            --featured-ring: 0 0 0 1px rgba(184, 134, 11, 0.4), 0 0 20px rgba(184, 134, 11, 0.18);
-            --footer-border: rgba(92, 61, 46, 0.12);
-            --avatar-ring-1: rgba(184, 134, 11, 0.55);
-            --avatar-ring-2: rgba(160, 114, 45, 0.45);
-            --avatar-ring-3: rgba(201, 149, 46, 0.35);
-            --avatar-ring-4: rgba(138, 95, 31, 0.25);
-        }
+    /* Theme Toggle */
+    .theme-toggle-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 20;
+    }
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-medium);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    .theme-toggle:hover {
+      background: var(--card-bg-hover);
+      color: var(--brand-gold);
+      border-color: var(--border-strong);
+    }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
 
-        html {
-            scroll-behavior: smooth;
-        }
+    /* Avatar wrapper with animated gold ring */
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(var(--avatar-ring-1), var(--avatar-ring-2), var(--avatar-ring-3), var(--avatar-ring-4), var(--avatar-ring-1));
+      animation: spinRing 4s linear infinite;
+      z-index: -1;
+      filter: blur(2px);
+      transition: background 0.4s ease;
+    }
+    .avatar-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: conic-gradient(var(--avatar-ring-3), var(--avatar-ring-1), var(--avatar-ring-4), var(--avatar-ring-2), var(--avatar-ring-3));
+      animation: spinRing 6s linear infinite reverse;
+      z-index: -2;
+      opacity: 0.5;
+      filter: blur(6px);
+      transition: background 0.4s ease;
+    }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
 
 
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: var(--bg-body);
-            color: var(--text-primary);
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background 0.4s ease, color 0.4s ease;
-        }
+    .avatar {
+      width: 112px; height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--avatar-border);
+      box-shadow: 0 0 20px var(--avatar-shadow);
+      transition: border 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      z-index: 1;
+      display: block;
+    }
+    @media (min-width: 48rem) {
+      .avatar { width: 128px; height: 128px; }
+      .avatar-wrap::before { inset: -10px; }
+      .avatar-wrap::after { inset: -18px; }
+    }
 
 
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--surface);
-            transition: background 0.4s ease;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--scrollbar-thumb);
-            border-radius: 3px;
-            transition: background 0.4s ease;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--scrollbar-thumb-hover);
-        }
+    h1 {
+      margin-top: 1.25rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #8b6914, #d4a843, #e8c547, #b8860b, #8b6914) 0 0 / 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shift 6s infinite;
+    }
+    @keyframes shift {
+      0% { background-position: 0%; }
+      50% { background-position: 100%; }
+      100% { background-position: 0%; }
+    }
+    @media (min-width: 48rem) { h1 { font-size: 1.875rem; } }
 
 
-        .bg-layer {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-        }
-        .bg-layer img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.4;
-        }
-        .bg-layer .overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, var(--overlay-start), var(--overlay-mid), var(--overlay-end));
-            transition: background 0.4s ease;
-        }
+    .subtitle {
+      margin-top: .5rem;
+      color: var(--text-secondary);
+      font-size: .875rem;
+      text-align: center;
+      max-width: 24rem;
+      line-height: 1.5;
+      transition: color 0.4s ease;
+    }
 
 
-        .orb-1 {
-            position: fixed;
-            top: 80px;
-            left: 40px;
-            width: 288px;
-            height: 288px;
-            background: var(--orb-1);
-            border-radius: 50%;
-            filter: blur(64px);
-            pointer-events: none;
-            z-index: 0;
-            transition: background 0.4s ease;
-        }
-        .orb-2 {
-            position: fixed;
-            bottom: 160px;
-            right: 40px;
-            width: 384px;
-            height: 384px;
-            background: var(--orb-2);
-            border-radius: 50%;
-            filter: blur(64px);
-            pointer-events: none;
-            z-index: 0;
-            transition: background 0.4s ease;
-        }
-        .orb-3 {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: var(--orb-3);
-            border-radius: 50%;
-            filter: blur(64px);
-            pointer-events: none;
-            z-index: 0;
-            transition: background 0.4s ease;
-        }
+    /* Social Bar */
+    .social-bar {
+      display: flex; align-items: center; gap: .25rem;
+      margin-top: 1rem;
+    }
+    .social-btn {
+      padding: .625rem;
+      border-radius: .75rem;
+      color: var(--text-muted);
+      transition: all .2s;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .social-btn:hover { background: var(--card-bg); }
+    .social-btn svg { width: 18px; height: 18px; }
+    .social-btn:hover.social-website { color: var(--social-hover-website); }
+    .social-btn:hover.social-github { color: var(--social-hover-github); }
+    .social-btn:hover.social-twitter { color: var(--social-hover-twitter); }
+    .social-btn:hover.social-linkedin { color: var(--social-hover-linkedin); }
+    .social-btn:hover.social-email { color: var(--social-hover-email); }
 
 
-        .content {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 1rem;
-            min-height: 100vh;
-        }
-        .inner {
-            width: 100%;
-            max-width: 32rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            animation: fadeUp .6s ease forwards;
-            position: relative;
-        }
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem;
+      width: 100%; margin-top: .5rem;
+    }
+    .stat-card {
+      display: flex; flex-direction: column; align-items: center;
+      padding: .75rem;
+      border-radius: .75rem;
+      background: var(--stat-bg);
+      border: 1px solid var(--stat-border);
+      backdrop-filter: blur(4px);
+      transition: background 0.4s ease, border 0.4s ease;
+    }
+    .stat-icon { font-size: 1.125rem; margin-bottom: .25rem; }
+    .stat-value { font-size: 1.125rem; font-weight: 700; color: var(--text-primary); transition: color 0.4s ease; }
+    .stat-label { font-size: .625rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 500; transition: color 0.4s ease; }
 
 
-        /* Theme Toggle */
-        .theme-toggle-wrap {
-            position: absolute;
-            top: 0;
-            right: 0;
-            z-index: 20;
-        }
-        .theme-toggle {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 1px solid var(--border-medium);
-            background: var(--card-bg);
-            color: var(--text-muted);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-            backdrop-filter: blur(4px);
-        }
-        .theme-toggle:hover {
-            background: var(--card-bg-hover);
-            color: var(--brand-gold);
-            border-color: var(--border-strong);
-        }
-        .theme-toggle svg {
-            width: 18px;
-            height: 18px;
-        }
-        .theme-toggle .icon-sun {
-            display: none;
-        }
-        .theme-toggle .icon-moon {
-            display: block;
-        }
-        [data-theme="light"] .theme-toggle .icon-sun {
-            display: block;
-        }
-        [data-theme="light"] .theme-toggle .icon-moon {
-            display: none;
-        }
+    /* Search */
+    .search-wrap {
+      position: relative; width: 100%; margin-top: .75rem;
+    }
+    .search-wrap svg.search-icon {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      width: 1rem; height: 1rem; color: var(--text-muted);
+      transition: color 0.4s ease;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: .75rem 1rem .75rem 2.75rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border-medium);
+      border-radius: .75rem;
+      font-size: .875rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: all .2s;
+      backdrop-filter: blur(4px);
+    }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    .search-wrap input:focus {
+      border-color: var(--search-focus-border);
+      box-shadow: 0 0 0 1px var(--search-focus-shadow);
+    }
+    .search-clear {
+      position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 0;
+      transition: color .2s;
+    }
+    .search-clear:hover { color: var(--text-primary); }
+    .search-clear svg { width: 1rem; height: 1rem; }
 
 
-        /* Avatar wrapper with animated gold ring */
-        .avatar-wrap {
-            position: relative;
-            display: inline-block;
-            margin-top: 0.5rem;
-        }
-        .avatar-wrap::before {
-            content: '';
-            position: absolute;
-            inset: -8px;
-            border-radius: 50%;
-            background: conic-gradient(var(--avatar-ring-1), var(--avatar-ring-2), var(--avatar-ring-3), var(--avatar-ring-4), var(--avatar-ring-1));
-            animation: spinRing 4s linear infinite;
-            z-index: -1;
-            filter: blur(2px);
-            transition: background 0.4s ease;
-        }
-        .avatar-wrap::after {
-            content: '';
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            background: conic-gradient(var(--avatar-ring-3), var(--avatar-ring-1), var(--avatar-ring-4), var(--avatar-ring-2), var(--avatar-ring-3));
-            animation: spinRing 6s linear infinite reverse;
-            z-index: -2;
-            opacity: 0.5;
-            filter: blur(6px);
-            transition: background 0.4s ease;
-        }
-        @keyframes spinRing {
-            to {
-                transform: rotate(360deg);
-            }
-        }
+    /* Filters */
+    .filters {
+      display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+      margin-top: .75rem;
+    }
+    .filter-btn {
+      position: relative;
+      padding: .5rem 1rem;
+      border-radius: 9999px;
+      font-size: .75rem;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .filter-btn:hover {
+      background: var(--card-bg-hover);
+      color: var(--text-primary);
+    }
+    .filter-btn.active {
+      background: var(--filter-active-bg);
+      color: var(--text-primary);
+      border-color: var(--filter-active-border);
+    }
+    .filter-btn .indicator {
+      display: none;
+      position: absolute; inset: 0;
+      border-radius: 9999px;
+      background: var(--filter-indicator-bg);
+      border: 1px solid var(--filter-indicator-border);
+      pointer-events: none;
+    }
+    .filter-btn.active .indicator { display: block; }
 
 
-        .avatar {
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--avatar-border);
-            box-shadow: 0 0 20px var(--avatar-shadow);
-            transition: border 0.4s ease, box-shadow 0.4s ease;
-            position: relative;
-            z-index: 1;
-            display: block;
-        }
-        @media (min-width: 48rem) {
-            .avatar {
-                width: 128px;
-                height: 128px;
-            }
-            .avatar-wrap::before {
-                inset: -10px;
-            }
-            .avatar-wrap::after {
-                inset: -18px;
-            }
-        }
+    /* Links */
+    .links-wrap {
+      width: 100%; margin-top: 1.5rem;
+      display: flex; flex-direction: column; gap: .75rem;
+    }
+    .link-card {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-card:hover {
+      background: var(--card-bg-hover);
+      border-color: var(--border-medium);
+      transform: translateY(-1px);
+    }
+    .link-card .glow {
+      position: absolute; inset: 0;
+      border-radius: 1rem;
+      background: var(--glow-gradient);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+    .link-card:hover .glow { opacity: 1; }
 
 
-        h1 {
-            margin-top: 1.25rem;
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #8b6914, #d4a843, #e8c547, #b8860b, #8b6914) 0 0 / 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shift 6s infinite;
-        }
-        @keyframes shift {
-            0% {
-                background-position: 0%;
-            }
-            50% {
-                background-position: 100%;
-            }
-            100% {
-                background-position: 0%;
-            }
-        }
-        @media (min-width: 48rem) {
-            h1 {
-                font-size: 1.875rem;
-            }
-        }
+    .link-icon {
+      position: relative;
+      width: 48px; height: 48px;
+      border-radius: .75rem;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: box-shadow .3s;
+    }
+    .link-card:hover .link-icon { box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .link-icon .badge-dot {
+      position: absolute; top: -4px; right: -4px;
+      width: 12px; height: 12px;
+      background: var(--brand-yellow);
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+      transition: border 0.4s ease, background 0.4s ease;
+    }
 
 
-        .subtitle {
-            margin-top: .5rem;
-            color: var(--text-secondary);
-            font-size: .875rem;
-            text-align: center;
-            max-width: 24rem;
-            line-height: 1.5;
-            transition: color 0.4s ease;
-        }
+    .link-body { flex: 1; min-width: 0; }
+    .link-title {
+      display: flex; align-items: center; gap: .5rem;
+      font-weight: 600; font-size: .875rem;
+      color: var(--text-primary);
+      transition: color .3s;
+    }
+    .link-card:hover .link-title { color: var(--link-title-hover); }
+    .link-badge {
+      flex-shrink: 0;
+      padding: .125rem .5rem;
+      font-size: .625rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+      transition: background 0.4s ease, color 0.4s ease, border 0.4s ease;
+    }
+    .link-desc {
+      font-size: .75rem;
+      color: var(--text-muted);
+      margin-top: .125rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: color .3s;
+    }
+    .link-card:hover .link-desc { color: var(--text-secondary); }
 
 
-        /* Social Bar */
-        .social-bar {
-            display: flex;
-            align-items: center;
-            gap: .25rem;
-            margin-top: 1rem;
-        }
-        .social-btn {
-            padding: .625rem;
-            border-radius: .75rem;
-            color: var(--text-muted);
-            transition: all .2s;
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .social-btn:hover {
-            background: var(--card-bg);
-        }
-        .social-btn svg {
-            width: 18px;
-            height: 18px;
-        }
-        .social-btn:hover.social-website {
-            color: var(--social-hover-website);
-        }
-        .social-btn:hover.social-github {
-            color: var(--social-hover-github);
-        }
-        .social-btn:hover.social-twitter {
-            color: var(--social-hover-twitter);
-        }
-        .social-btn:hover.social-linkedin {
-            color: var(--social-hover-linkedin);
-        }
-        .social-btn:hover.social-email {
-            color: var(--social-hover-email);
-        }
+    .link-arrow {
+      flex-shrink: 0;
+      color: var(--text-dim);
+      transition: all .3s;
+    }
+    .link-card:hover .link-arrow {
+      color: var(--link-arrow-hover);
+      transform: translateX(4px);
+    }
+    .link-arrow svg { width: 20px; height: 20px; }
 
 
-        /* Stats */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: .75rem;
-            width: 100%;
-            margin-top: .5rem;
-        }
-        .stat-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: .75rem;
-            border-radius: .75rem;
-            background: var(--stat-bg);
-            border: 1px solid var(--stat-border);
-            backdrop-filter: blur(4px);
-            transition: background 0.4s ease, border 0.4s ease;
-        }
-        .stat-icon {
-            font-size: 1.125rem;
-            margin-bottom: .25rem;
-        }
-        .stat-value {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            transition: color 0.4s ease;
-        }
-        .stat-label {
-            font-size: .625rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: .05em;
-            font-weight: 500;
-            transition: color 0.4s ease;
-        }
+    .featured-ring { box-shadow: var(--featured-ring); }
 
 
-        /* Search */
-        .search-wrap {
-            position: relative;
-            width: 100%;
-            margin-top: .75rem;
-        }
-        .search-wrap svg.search-icon {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 1rem;
-            height: 1rem;
-            color: var(--text-muted);
-            transition: color 0.4s ease;
-        }
-        .search-wrap input {
-            width: 100%;
-            padding: .75rem 1rem .75rem 2.75rem;
-            background: var(--input-bg);
-            border: 1px solid var(--border-medium);
-            border-radius: .75rem;
-            font-size: .875rem;
-            color: var(--text-primary);
-            outline: none;
-            transition: all .2s;
-            backdrop-filter: blur(4px);
-        }
-        .search-wrap input::placeholder {
-            color: var(--text-muted);
-        }
-        .search-wrap input:focus {
-            border-color: var(--search-focus-border);
-            box-shadow: 0 0 0 1px var(--search-focus-shadow);
-        }
-        .search-clear {
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            padding: 0;
-            transition: color .2s;
-        }
-        .search-clear:hover {
-            color: var(--text-primary);
-        }
-        .search-clear svg {
-            width: 1rem;
-            height: 1rem;
-        }
+    .no-results {
+      text-align: center; padding: 3rem 0; color: var(--text-muted);
+      transition: color 0.4s ease;
+    }
+    .no-results .emoji { font-size: 2.25rem; margin-bottom: .75rem; }
+    .no-results p { font-size: .875rem; }
 
 
-        /* Filters */
-        .filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            justify-content: center;
-            margin-top: .75rem;
-        }
-        .filter-btn {
-            position: relative;
-            padding: .5rem 1rem;
-            border-radius: 9999px;
-            font-size: .75rem;
-            font-weight: 500;
-            border: 1px solid var(--border-subtle);
-            background: var(--card-bg);
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all .3s;
-        }
-        .filter-btn:hover {
-            background: var(--card-bg-hover);
-            color: var(--text-primary);
-        }
-        .filter-btn.active {
-            background: var(--filter-active-bg);
-            color: var(--text-primary);
-            border-color: var(--filter-active-border);
-        }
-        .filter-btn .indicator {
-            display: none;
-            position: absolute;
-            inset: 0;
-            border-radius: 9999px;
-            background: var(--filter-indicator-bg);
-            border: 1px solid var(--filter-indicator-border);
-            pointer-events: none;
-        }
-        .filter-btn.active .indicator {
-            display: block;
-        }
+    /* Footer */
+    footer {
+      width: 100%; margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--footer-border);
+      text-align: center;
+      transition: border 0.4s ease;
+    }
+    footer p:first-child {
+      font-size: .75rem; color: var(--text-dim);
+      display: flex; align-items: center; justify-content: center; gap: .375rem;
+      transition: color 0.4s ease;
+    }
+    footer .heart { color: var(--heart-color); transition: color 0.4s ease; }
+    footer a {
+      color: var(--footer-link); text-decoration: none; font-weight: 500;
+      transition: color .2s;
+    }
+    footer a:hover { color: var(--footer-link-hover); }
+    footer .copy {
+      font-size: .625rem; color: var(--text-dimmer); margin-top: .5rem;
+      transition: color 0.4s ease;
+    }
 
 
-        /* Links */
-        .links-wrap {
-            width: 100%;
-            margin-top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: .75rem;
-        }
-        .link-card {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem;
-            border-radius: 1rem;
-            background: var(--card-bg);
-            border: 1px solid var(--border-subtle);
-            backdrop-filter: blur(4px);
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            transition: all .3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .link-card:hover {
-            background: var(--card-bg-hover);
-            border-color: var(--border-medium);
-            transform: translateY(-1px);
-        }
-        .link-card .glow {
-            position: absolute;
-            inset: 0;
-            border-radius: 1rem;
-            background: var(--glow-gradient);
-            opacity: 0;
-            transition: opacity .3s;
-            pointer-events: none;
-        }
-        .link-card:hover .glow {
-            opacity: 1;
-        }
+    /* Card animations */
+    .link-card { animation: cardIn .4s ease forwards; opacity: 0; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .link-card:nth-child(2) { animation-delay: .04s; }
+    .link-card:nth-child(3) { animation-delay: .08s; }
+    .link-card:nth-child(4) { animation-delay: .12s; }
+    .link-card:nth-child(5) { animation-delay: .16s; }
+    .link-card:nth-child(6) { animation-delay: .2s; }
+    .link-card:nth-child(7) { animation-delay: .24s; }
+    .link-card:nth-child(8) { animation-delay: .28s; }
+    .link-card:nth-child(9) { animation-delay: .32s; }
+    .link-card:nth-child(10) { animation-delay: .36s; }
+    .link-card:nth-child(11) { animation-delay: .4s; }
+    .link-card:nth-child(12) { animation-delay: .44s; }
+    .link-card:nth-child(13) { animation-delay: .48s; }
+    .link-card:nth-child(14) { animation-delay: .52s; }
+    .link-card:nth-child(15) { animation-delay: .56s; }
+    .link-card:nth-child(16) { animation-delay: .6s; }
+    .link-card:nth-child(17) { animation-delay: .64s; }
+    .link-card:nth-child(18) { animation-delay: .68s; }
+    .link-card:nth-child(19) { animation-delay: .72s; }
+    .link-card:nth-child(20) { animation-delay: .76s; }
+    .link-card:nth-child(21) { animation-delay: .78s; }
+    .link-card:nth-child(22) { animation-delay: .82s; }
+    .link-card:nth-child(23) { animation-delay: .86s; }
 
 
-        .link-icon {
-            position: relative;
-            width: 48px;
-            height: 48px;
-            border-radius: .75rem;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            transition: box-shadow .3s;
-        }
-        .link-card:hover .link-icon {
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-        }
-        .link-icon .badge-dot {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            width: 12px;
-            height: 12px;
-            background: #e8c547;
-            border-radius: 50%;
-            border: 2px solid var(--surface);
-            transition: border 0.4s ease;
-        }
-
-
-        .link-body {
-            flex: 1;
-            min-width: 0;
-        }
-        .link-title {
-            display: flex;
-            align-items: center;
-            gap: .5rem;
-            font-weight: 600;
-            font-size: .875rem;
-            color: var(--text-primary);
-            transition: color .3s;
-        }
-        .link-card:hover .link-title {
-            color: var(--link-title-hover);
-        }
-        .link-badge {
-            flex-shrink: 0;
-            padding: .125rem .5rem;
-            font-size: .625rem;
-            font-weight: 500;
-            border-radius: 9999px;
-            background: var(--badge-bg);
-            color: var(--badge-text);
-            border: 1px solid var(--badge-border);
-            transition: background 0.4s ease, color 0.4s ease, border 0.4s ease;
-        }
-        .link-desc {
-            font-size: .75rem;
-            color: var(--text-muted);
-            margin-top: .125rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: color .3s;
-        }
-        .link-card:hover .link-desc {
-            color: var(--text-secondary);
-        }
-
-
-        .link-arrow {
-            flex-shrink: 0;
-            color: var(--text-dim);
-            transition: all .3s;
-        }
-        .link-card:hover .link-arrow {
-            color: var(--link-arrow-hover);
-            transform: translateX(4px);
-        }
-        .link-arrow svg {
-            width: 20px;
-            height: 20px;
-        }
-
-
-        .featured-ring {
-            box-shadow: var(--featured-ring);
-        }
-
-
-        .no-results {
-            text-align: center;
-            padding: 3rem 0;
-            color: var(--text-muted);
-            transition: color 0.4s ease;
-        }
-        .no-results .emoji {
-            font-size: 2.25rem;
-            margin-bottom: .75rem;
-        }
-        .no-results p {
-            font-size: .875rem;
-        }
-
-
-        /* Footer */
-        footer {
-            width: 100%;
-            margin-top: 2.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--footer-border);
-            text-align: center;
-            transition: border 0.4s ease;
-        }
-        footer p:first-child {
-            font-size: .75rem;
-            color: var(--text-dim);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: .375rem;
-            transition: color 0.4s ease;
-        }
-        footer .heart {
-            color: var(--heart-color);
-            transition: color 0.4s ease;
-        }
-        footer a {
-            color: var(--footer-link);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color .2s;
-        }
-        footer a:hover {
-            color: var(--footer-link-hover);
-        }
-        footer .copy {
-            font-size: .625rem;
-            color: var(--text-dimmer);
-            margin-top: .5rem;
-            transition: color 0.4s ease;
-        }
-
-
-        /* Card animations */
-        .link-card {
-            animation: cardIn .4s ease forwards;
-            opacity: 0;
-        }
-        @keyframes cardIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .link-card:nth-child(2) {
-            animation-delay: .04s;
-        }
-        .link-card:nth-child(3) {
-            animation-delay: .08s;
-        }
-        .link-card:nth-child(4) {
-            animation-delay: .12s;
-        }
-        .link-card:nth-child(5) {
-            animation-delay: .16s;
-        }
-        .link-card:nth-child(6) {
-            animation-delay: .2s;
-        }
-        .link-card:nth-child(7) {
-            animation-delay: .24s;
-        }
-        .link-card:nth-child(8) {
-            animation-delay: .28s;
-        }
-        .link-card:nth-child(9) {
-            animation-delay: .32s;
-        }
-        .link-card:nth-child(10) {
-            animation-delay: .36s;
-        }
-        .link-card:nth-child(11) {
-            animation-delay: .4s;
-        }
-        .link-card:nth-child(12) {
-            animation-delay: .44s;
-        }
-        .link-card:nth-child(13) {
-            animation-delay: .48s;
-        }
-        .link-card:nth-child(14) {
-            animation-delay: .52s;
-        }
-        .link-card:nth-child(15) {
-            animation-delay: .56s;
-        }
-        .link-card:nth-child(16) {
-            animation-delay: .6s;
-        }
-        .link-card:nth-child(17) {
-            animation-delay: .64s;
-        }
-        .link-card:nth-child(18) {
-            animation-delay: .68s;
-        }
-        .link-card:nth-child(19) {
-            animation-delay: .72s;
-        }
-        .link-card:nth-child(20) {
-            animation-delay: .76s;
-        }
-        .link-card:nth-child(21) {
-            animation-delay: .78s;
-        }
-        .link-card:nth-child(22) {
-            animation-delay: .82s;
-        }
-        .link-card:nth-child(23) {
-            animation-delay: .86s;
-        }
-
-
-        @media (min-width: 48rem) {
-            .link-icon {
-                width: 3rem;
-                height: 3rem;
-            }
-            .link-title {
-                font-size: 1rem;
-            }
-            .link-desc {
-                font-size: .8125rem;
-            }
-        }
-    </style>
+    @media (min-width: 48rem) {
+      .link-icon { width: 3rem; height: 3rem; }
+      .link-title { font-size: 1rem; }
+      .link-desc { font-size: .8125rem; }
+    }
+  </style>
 </head>
 <body>
-    <div class="bg-layer">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='none'/%3E%3Ccircle cx='20' cy='20' r='1' fill='%23d4a843' opacity='0.18'/%3E%3Ccircle cx='80' cy='40' r='1.5' fill='%23b8860b' opacity='0.12'/%3E%3Ccircle cx='50' cy='80' r='1' fill='%23e8c547' opacity='0.14'/%3E%3C/svg%3E" alt="" />
-        <div class="overlay"></div>
+  <div class="bg-layer">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='none'/%3E%3Ccircle cx='20' cy='20' r='1' fill='%23d4a843' opacity='0.18'/%3E%3Ccircle cx='80' cy='40' r='1.5' fill='%23b8860b' opacity='0.12'/%3E%3Ccircle cx='50' cy='80' r='1' fill='%23e8c547' opacity='0.14'/%3E%3C/svg%3E" alt="" />
+    <div class="overlay"></div>
+  </div>
+  <div class="orb-1"></div>
+  <div class="orb-2"></div>
+  <div class="orb-3"></div>
+
+
+  <div class="content">
+    <div class="inner">
+      <!-- Theme Toggle -->
+      <div class="theme-toggle-wrap">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+          <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+
+
+      <!-- Avatar with animated gold ring -->
+      <div class="avatar-wrap">
+        <img class="avatar" src="https://raw.githubusercontent.com/ucfzem/link-tree/main/avatar.png" alt="ucfzem" />
+      </div>
+
+
+      <h1>ucfzem</h1>
+      <p class="subtitle">Developer • Builder • Creator — All my links, tools, and projects in one place.</p>
+
+
+      <div class="social-bar">
+        <a href="https://ucfzem.github.io" class="social-btn social-website" target="_blank" aria-label="Website">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="https://github.com/ucfzem" class="social-btn social-github" target="_blank" aria-label="GitHub">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="https://x.com/ucfzem" class="social-btn social-twitter" target="_blank" aria-label="Twitter">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/ucfzem" class="social-btn social-linkedin" target="_blank" aria-label="LinkedIn">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="mailto:hello@ucfzem.dev" class="social-btn social-email" target="_blank" aria-label="Email">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+      </div>
+
+
+      <div class="stats">
+        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value">31</div><div class="stat-label">Projects</div></div>
+        <div class="stat-card"><div class="stat-icon">🛠️</div><div class="stat-value">22</div><div class="stat-label">Live Tools</div></div>
+        <div class="stat-card"><div class="stat-icon">🔗</div><div class="stat-value">23</div><div class="stat-label">Links</div></div>
+      </div>
+
+
+      <div class="search-wrap">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" id="search" placeholder="Search links..." oninput="filterLinks()" />
+        <button class="search-clear" id="clearBtn" onclick="clearSearch()" style="display:none">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all" onclick="setFilter('all')">All Links<span class="indicator"></span></button>
+        <button class="filter-btn" data-cat="saas" onclick="setFilter('saas')">SaaS<span class="indicator"></span></button>
+        <button class="filter-btn" data-cat="graphics" onclick="setFilter('graphics')">Graphics<span class="indicator"></span></button>
+        <button class="filter-btn" data-cat="lecture" onclick="setFilter('lecture')">Lecture<span class="indicator"></span></button>
+        <button class="filter-btn" data-cat="blogs" onclick="setFilter('blogs')">Blogs<span class="indicator"></span></button>
+        <button class="filter-btn" data-cat="tools" onclick="setFilter('tools')">Tools<span class="indicator"></span></button>
+        <button class="filter-btn" data-cat="health" onclick="setFilter('health')">Health<span class="indicator"></span></button>
+      </div>
+
+
+      <div class="links-wrap" id="linksWrap">
+        <a href="https://ucfzem.github.io/quran-majeed-v3" class="link-card" data-cat="lecture" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#b8860b);overflow:hidden"><img src="https://raw.githubusercontent.com/ucfzem/link-tree/main/quran-icon.png" style="width:100%;height:100%;object-fit:cover" alt="" /></div>
+          <div class="link-body"><div class="link-title">Quran Majeed v3</div><div class="link-desc">Full Quran — translations, tafsir, 30+ reciters</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/tanger" class="link-card" data-cat="lecture" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#9a7209);overflow:hidden"><img src="https://raw.githubusercontent.com/ucfzem/link-tree/main/tanger-icon.png" style="width:100%;height:100%;object-fit:cover" alt="" /></div>
+          <div class="link-body"><div class="link-title">Tanger d'Antan</div><div class="link-desc">Vintage Tangier — photo archive &amp; history</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/blog" class="link-card" data-cat="blogs" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#c9952e)">📝</div>
+          <div class="link-body"><div class="link-title">Blog</div><div class="link-desc">Articles on dev, Islamic tech, Moroccan culture</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/lingotech" class="link-card" data-cat="saas" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#a0722d)">🗣️</div>
+          <div class="link-body"><div class="link-title">Lingotech</div><div class="link-desc">French learning platform — conjugator, Pomodoro, AI assistant</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/microinvoice" class="link-card" data-cat="saas" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#b8860b,#8a5f1f)">🧾</div>
+          <div class="link-body"><div class="link-title">MicroInvoice</div><div class="link-desc">Simple invoicing for freelancers &amp; small businesses</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/launchkit" class="link-card" data-cat="saas" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#9a7209)">🚀</div>
+          <div class="link-body"><div class="link-title">LaunchKit</div><div class="link-desc">SaaS starter kit &amp; launch tools</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/promptgenius" class="link-card" data-cat="saas" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#d4a843)">💡</div>
+          <div class="link-body"><div class="link-title">PromptGenius</div><div class="link-desc">AI prompt library &amp; generator</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/comptaeasy" class="link-card" data-cat="saas" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#b8860b)">📊</div>
+          <div class="link-body"><div class="link-title">ComptaEasy</div><div class="link-desc">French accounting with OCR invoice import via AI</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/ultralengua-pro" class="link-card" data-cat="saas" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#a0722d,#8a5f1f)">🌍</div>
+          <div class="link-body"><div class="link-title">Ultralengua Pro</div><div class="link-desc">Advanced language learning platform</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/nanogen-app" class="link-card" data-cat="saas" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#d4a843)">🎨</div>
+          <div class="link-body"><div class="link-title">NanoGen</div><div class="link-desc">AI image generator with community feed &amp; Supabase</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/photographer" class="link-card" data-cat="graphics" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#c9952e)">📸</div>
+          <div class="link-body"><div class="link-title">Photographer</div><div class="link-desc">Portfolio &amp; prints — themed collections, licensing</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/sphere-gallery" class="link-card" data-cat="graphics" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#b8860b,#9a7209)">🌐</div>
+          <div class="link-body"><div class="link-title">Sphere Gallery</div><div class="link-desc">Interactive 3D sphere gallery for immersive visuals</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/snap-describe" class="link-card" data-cat="graphics" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#a0722d)">👁️</div>
+          <div class="link-body"><div class="link-title">Snap Describe</div><div class="link-desc">AI vision — describe any image with AI</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/ai-image-enhancer" class="link-card" data-cat="graphics" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#b8860b)">✨</div>
+          <div class="link-body"><div class="link-title">AI Image Enhancer</div><div class="link-desc">Upscale &amp; enhance photos with AI processing</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/drawingsand" class="link-card" data-cat="graphics" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#d4a843)">🎨</div>
+          <div class="link-body"><div class="link-title">DrawingSand</div><div class="link-desc">Creative drawing &amp; sand art</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/pristine" class="link-card" data-cat="graphics" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#a0722d,#8a5f1f)">📷</div>
+          <div class="link-body"><div class="link-title">Pristine</div><div class="link-desc">Photo editing &amp; enhancement tool</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/magic-eraser" class="link-card" data-cat="graphics" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#b8860b)">🧹</div>
+          <div class="link-body"><div class="link-title">Magic Eraser</div><div class="link-desc">AI inpainting — remove objects from photos</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/uz" class="link-card" data-cat="blogs" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#9a7209)">🧰</div>
+          <div class="link-body"><div class="link-title">UZ — Portfolio</div><div class="link-desc">Master toolbox &amp; project showcase</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/projets" class="link-card" data-cat="blogs" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#d4a843)">📂</div>
+          <div class="link-body"><div class="link-title">Projets</div><div class="link-desc">Project showcase &amp; case studies</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/cvforge" class="link-card" data-cat="blogs" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#b8860b,#8a5f1f)">📄</div>
+          <div class="link-body"><div class="link-title">CVForge</div><div class="link-desc">Resume &amp; CV builder for career growth</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/urlshort" class="link-card" data-cat="tools" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#a0722d)">🔗</div>
+          <div class="link-body"><div class="link-title">URL Shortener</div><div class="link-desc">Custom short links with analytics &amp; QR codes</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/tmpdrop" class="link-card" data-cat="tools" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#8a5f1f,#6b4a14)">📦</div>
+          <div class="link-body"><div class="link-title">TmpDrop</div><div class="link-desc">Temp file sharing — auto-delete after 24h</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+
+
+        <a href="https://ucfzem.github.io/rafeeq" class="link-card" data-cat="health" target="_blank">
+          <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#c9952e)">💚</div>
+          <div class="link-body"><div class="link-title">Rafeeq</div><div class="link-desc">Health &amp; wellness companion</div></div>
+          <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
+          <div class="glow"></div>
+        </a>
+      </div>
+
+
+      <div id="noResults" class="no-results" style="display:none">
+        <div class="emoji">🔍</div>
+        <p>No links found matching your search.</p>
+      </div>
+
+
+      <footer>
+        <p>Made with <span class="heart">♥</span> by <a href="https://ucfzem.github.io">ucfzem</a></p>
+        <p class="copy">© 2026 — All rights reserved</p>
+      </footer>
     </div>
-    <div class="orb-1"></div>
-    <div class="orb-2"></div>
-    <div class="orb-3"></div>
-
-
-    <div class="content">
-        <div class="inner">
-            <!-- Theme Toggle -->
-            <div class="theme-toggle-wrap">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle theme">
-                    <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                    <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-                </button>
-            </div>
-
-
-            <!-- Avatar with animated gold ring -->
-            <div class="avatar-wrap">
-                <img class="avatar" src="https://raw.githubusercontent.com/ucfzem/link-tree/main/avatar.png" alt="ucfzem" />
-            </div>
-
-
-            <h1>ucfzem</h1>
-            <p class="subtitle">Developer • Builder • Creator — All my links, tools, and projects in one place.</p>
-
-
-            <div class="social-bar">
-                <a href="https://ucfzem.github.io" class="social-btn social-website" target="_blank" aria-label="Website">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                </a>
-                <a href="https://github.com/ucfzem" class="social-btn social-github" target="_blank" aria-label="GitHub">
-                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                </a>
-                <a href="https://x.com/ucfzem" class="social-btn social-twitter" target="_blank" aria-label="Twitter">
-                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <a href="https://linkedin.com/in/ucfzem" class="social-btn social-linkedin" target="_blank" aria-label="LinkedIn">
-                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="mailto:hello@ucfzem.dev" class="social-btn social-email" target="_blank" aria-label="Email">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </a>
-            </div>
-
-
-            <div class="stats">
-                <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value">31</div><div class="stat-label">Projects</div></div>
-                <div class="stat-card"><div class="stat-icon">🛠️</div><div class="stat-value">22</div><div class="stat-label">Live Tools</div></div>
-                <div class="stat-card"><div class="stat-icon">🔗</div><div class="stat-value">23</div><div class="stat-label">Links</div></div>
-            </div>
-
-
-            <div class="search-wrap">
-                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input type="text" id="search" placeholder="Search links..." oninput="filterLinks()" />
-                <button class="search-clear" id="clearBtn" onclick="clearSearch()" style="display:none">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-
-            <div class="filters" id="filters">
-                <button class="filter-btn active" data-cat="all" onclick="setFilter('all')">All Links<span class="indicator"></span></button>
-                <button class="filter-btn" data-cat="saas" onclick="setFilter('saas')">SaaS<span class="indicator"></span></button>
-                <button class="filter-btn" data-cat="graphics" onclick="setFilter('graphics')">Graphics<span class="indicator"></span></button>
-                <button class="filter-btn" data-cat="lecture" onclick="setFilter('lecture')">Lecture<span class="indicator"></span></button>
-                <button class="filter-btn" data-cat="blogs" onclick="setFilter('blogs')">Blogs<span class="indicator"></span></button>
-                <button class="filter-btn" data-cat="tools" onclick="setFilter('tools')">Tools<span class="indicator"></span></button>
-                <button class="filter-btn" data-cat="health" onclick="setFilter('health')">Health<span class="indicator"></span></button>
-            </div>
-
-
-            <div class="links-wrap" id="linksWrap">
-                <!-- Link cards with warm gold/brown/amber icon gradients -->
-                <a href="https://ucfzem.github.io/quran-majeed-v3" class="link-card" data-cat="lecture" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#b8860b);overflow:hidden"><img src="https://raw.githubusercontent.com/ucfzem/link-tree/main/quran-icon.png" style="width:100%;height:100%;object-fit:cover" alt="" /></div>
-                    <div class="link-body"><div class="link-title">Quran Majeed v3</div><div class="link-desc">Full Quran — translations, tafsir, 30+ reciters</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/tanger" class="link-card" data-cat="lecture" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#9a7209);overflow:hidden"><img src="https://raw.githubusercontent.com/ucfzem/link-tree/main/tanger-icon.png" style="width:100%;height:100%;object-fit:cover" alt="" /></div>
-                    <div class="link-body"><div class="link-title">Tanger d'Antan</div><div class="link-desc">Vintage Tangier — photo archive &amp; history</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/blog" class="link-card" data-cat="blogs" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#c9952e)">📝</div>
-                    <div class="link-body"><div class="link-title">Blog</div><div class="link-desc">Articles on dev, Islamic tech, Moroccan culture</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/lingotech" class="link-card" data-cat="saas" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#a0722d)">🗣️</div>
-                    <div class="link-body"><div class="link-title">Lingotech</div><div class="link-desc">French learning platform — conjugator, Pomodoro, AI assistant</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/microinvoice" class="link-card" data-cat="saas" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#b8860b,#8a5f1f)">🧾</div>
-                    <div class="link-body"><div class="link-title">MicroInvoice</div><div class="link-desc">Simple invoicing for freelancers &amp; small businesses</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/launchkit" class="link-card" data-cat="saas" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#9a7209)">🚀</div>
-                    <div class="link-body"><div class="link-title">LaunchKit</div><div class="link-desc">SaaS starter kit &amp; launch tools</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/promptgenius" class="link-card" data-cat="saas" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#d4a843)">💡</div>
-                    <div class="link-body"><div class="link-title">PromptGenius</div><div class="link-desc">AI prompt library &amp; generator</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/comptaeasy" class="link-card" data-cat="saas" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#b8860b)">📊</div>
-                    <div class="link-body"><div class="link-title">ComptaEasy</div><div class="link-desc">French accounting with OCR invoice import via AI</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/ultralengua-pro" class="link-card" data-cat="saas" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#a0722d,#8a5f1f)">🌍</div>
-                    <div class="link-body"><div class="link-title">Ultralengua Pro</div><div class="link-desc">Advanced language learning platform</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/nanogen-app" class="link-card" data-cat="saas" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#d4a843)">🎨</div>
-                    <div class="link-body"><div class="link-title">NanoGen</div><div class="link-desc">AI image generator with community feed &amp; Supabase</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/photographer" class="link-card" data-cat="graphics" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#c9952e)">📸</div>
-                    <div class="link-body"><div class="link-title">Photographer</div><div class="link-desc">Portfolio &amp; prints — themed collections, licensing</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/sphere-gallery" class="link-card" data-cat="graphics" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#b8860b,#9a7209)">🌐</div>
-                    <div class="link-body"><div class="link-title">Sphere Gallery</div><div class="link-desc">Interactive 3D sphere gallery for immersive visuals</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/snap-describe" class="link-card" data-cat="graphics" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#a0722d)">👁️</div>
-                    <div class="link-body"><div class="link-title">Snap Describe</div><div class="link-desc">AI vision — describe any image with AI</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/ai-image-enhancer" class="link-card" data-cat="graphics" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#b8860b)">✨</div>
-                    <div class="link-body"><div class="link-title">AI Image Enhancer</div><div class="link-desc">Upscale &amp; enhance photos with AI processing</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/drawingsand" class="link-card" data-cat="graphics" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#d4a843)">🎨</div>
-                    <div class="link-body"><div class="link-title">DrawingSand</div><div class="link-desc">Creative drawing &amp; sand art</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/pristine" class="link-card" data-cat="graphics" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#a0722d,#8a5f1f)">📷</div>
-                    <div class="link-body"><div class="link-title">Pristine</div><div class="link-desc">Photo editing &amp; enhancement tool</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/magic-eraser" class="link-card" data-cat="graphics" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#b8860b)">🧹</div>
-                    <div class="link-body"><div class="link-title">Magic Eraser</div><div class="link-desc">AI inpainting — remove objects from photos</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/uz" class="link-card" data-cat="blogs" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#c9952e,#9a7209)">🧰</div>
-                    <div class="link-body"><div class="link-title">UZ — Portfolio</div><div class="link-desc">Master toolbox &amp; project showcase</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/projets" class="link-card" data-cat="blogs" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#d4a843)">📂</div>
-                    <div class="link-body"><div class="link-title">Projets</div><div class="link-desc">Project showcase &amp; case studies</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/cvforge" class="link-card" data-cat="blogs" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#b8860b,#8a5f1f)">📄</div>
-                    <div class="link-body"><div class="link-title">CVForge</div><div class="link-desc">Resume &amp; CV builder for career growth</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/urlshort" class="link-card" data-cat="tools" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#d4a843,#a0722d)">🔗</div>
-                    <div class="link-body"><div class="link-title">URL Shortener</div><div class="link-desc">Custom short links with analytics &amp; QR codes</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/tmpdrop" class="link-card" data-cat="tools" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#8a5f1f,#6b4a14)">📦</div>
-                    <div class="link-body"><div class="link-title">TmpDrop</div><div class="link-desc">Temp file sharing — auto-delete after 24h</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-
-
-                <a href="https://ucfzem.github.io/rafeeq" class="link-card" data-cat="health" target="_blank">
-                    <div class="link-icon" style="background:linear-gradient(135deg,#e8c547,#c9952e)">💚</div>
-                    <div class="link-body"><div class="link-title">Rafeeq</div><div class="link-desc">Health &amp; wellness companion</div></div>
-                    <div class="link-arrow"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></div>
-                    <div class="glow"></div>
-                </a>
-            </div>
-
-
-            <div id="noResults" class="no-results" style="display:none">
-                <div class="emoji">🔍</div>
-                <p>No links found matching your search.</p>
-            </div>
-
-
-            <footer>
-                <p>Made with <span class="heart">♥</span> by <a href="https://ucfzem.github.io">ucfzem</a></p>
-                <p class="copy">© 2026 — All rights reserved</p>
-            </footer>
-        </div>
-    </div>
-
-
-    <script>
-        let currentFilter = 'all';
-
-
-        // Theme toggle logic
-        (function() {
-            const html = document.documentElement;
-            const toggleBtn = document.getElementById('themeToggle');
-
-
-            // Determine initial theme
-            const savedTheme = localStorage.getItem('ucfzem-theme');
-            if (savedTheme) {
-                html.setAttribute('data-theme', savedTheme);
-            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-                html.setAttribute('data-theme', 'light');
-            } else {
-                html.setAttribute('data-theme', 'dark');
-            }
-
-
-            // Listen for system changes
-            if (window.matchMedia) {
-                window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-                    if (!localStorage.getItem('ucfzem-theme')) {
-                        html.setAttribute('data-theme', e.matches ? 'light' : 'dark');
-                    }
-                });
-            }
-
-
-            // Toggle on click
-            toggleBtn.addEventListener('click', () => {
-                const current = html.getAttribute('data-theme');
-                const next = current === 'dark' ? 'light' : 'dark';
-                html.setAttribute('data-theme', next);
-                localStorage.setItem('ucfzem-theme', next);
-            });
-        })();
-
-
-        function setFilter(cat) {
-            currentFilter = cat;
-            document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.toggle('active', b.dataset.cat === cat);
-            });
-            applyFilters();
-        }
-
-
-        function clearSearch() {
-            document.getElementById('search').value = '';
-            document.getElementById('clearBtn').style.display = 'none';
-            applyFilters();
-        }
-
-
-        function filterLinks() {
-            const q = document.getElementById('search').value.toLowerCase().trim();
-            document.getElementById('clearBtn').style.display = q ? 'block' : 'none';
-            applyFilters();
-        }
-
-
-        function applyFilters() {
-            const q = document.getElementById('search').value.toLowerCase().trim();
-            const cards = document.querySelectorAll('.link-card');
-            let visible = 0;
-            cards.forEach(c => {
-                const catMatch = currentFilter === 'all' || c.dataset.cat === currentFilter;
-                const txt = c.querySelector('.link-title').textContent.toLowerCase() + ' ' + c.querySelector(
-                    '.link-desc').textContent.toLowerCase();
-                const txtMatch = !q || txt.includes(q);
-                if (catMatch && txtMatch) {
-                    c.style.display = 'flex';
-                    visible++;
-                } else {
-                    c.style.display = 'none';
-                }
-            });
-            document.getElementById('noResults').style.display = visible > 0 ? 'none' : 'block';
-        }
-    </script>
+  </div>
+
+
+  <script>
+    let currentFilter = 'all';
+
+
+    // Theme toggle logic
+    (function() {
+      const html = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+
+      const savedTheme = localStorage.getItem('ucfzem-theme');
+      if (savedTheme) {
+        html.setAttribute('data-theme', savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        html.setAttribute('data-theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+      }
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+          if (!localStorage.getItem('ucfzem-theme')) {
+            html.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+          }
+        });
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('ucfzem-theme', next);
+      });
+    })();
+
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+      });
+      applyFilters();
+    }
+
+
+    function clearSearch() {
+      document.getElementById('search').value = '';
+      document.getElementById('clearBtn').style.display = 'none';
+      applyFilters();
+    }
+
+
+    function filterLinks() {
+      const q = document.getElementById('search').value.toLowerCase().trim();
+      document.getElementById('clearBtn').style.display = q ? 'block' : 'none';
+      applyFilters();
+    }
+
+
+    function applyFilters() {
+      const q = document.getElementById('search').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.link-card');
+      let visible = 0;
+      cards.forEach(c => {
+        const catMatch = currentFilter === 'all' || c.dataset.cat === currentFilter;
+        const txt = c.querySelector('.link-title').textContent.toLowerCase() + ' ' + c.querySelector('.link-desc').textContent.toLowerCase();
+        const txtMatch = !q || txt.includes(q);
+        if (catMatch && txtMatch) { c.style.display = 'flex'; visible++; }
+        else { c.style.display = 'none'; }
+      });
+      document.getElementById('noResults').style.display = visible > 0 ? 'none' : 'block';
+    }
+  </script>
 </body>
 </html>
